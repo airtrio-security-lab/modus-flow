@@ -36,7 +36,9 @@ const db: Database = createDatabase(url, 4);
 type Person = OrgActor & { name: string; title: string; department: string; persona?: string };
 
 const ORG_SLUG = 'modus-demo';
-const ORG_NAME = 'Модус Трейд — демо';
+const DEFAULT_ORG_NAME = 'Модус Трейд — демо';
+// Optional neutral display name for public shows (e.g. a competition video); the slug and data stay the same.
+const ORG_NAME = process.env.MODUS_DEMO_ORG_NAME?.trim() || DEFAULT_ORG_NAME;
 
 async function main() {
   await migrate(db);
